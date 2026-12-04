@@ -1,4 +1,6 @@
-const MUSICA = "../assets/sounds/intro.mp3"
+const MUSICA = "../assets/sounds/2-Braszil_1_com_o_corte.mp3"
+const MUSICA_1 = "../assets/sounds/1-Braszil_1com_o_corte.mp3"
+const HINO_NACIONAL = "../assets/sounds/hino-nacional-brasil-instrumental.mp3"
 export const cenas = [ //======================== // PRÓLOGO — A REVOLUÇÃO DE 1930 //========================
 {
     tipo: "dialogo",
@@ -3142,3 +3144,26 @@ export const cenas = [ //======================== // PRÓLOGO — A REVOLUÇÃO 
     texto: "Fim. (Final: o preço da convicção)"
 }
 ]
+
+const inicioCapitulo2 = cenas.findIndex(
+    cena => cena.tipo === "capitulo" && cena.numero === 2
+)
+const inicioHinoNacional = cenas.findIndex(
+    cena => cena.tipo === "dialogo"
+        && cena.personagem === "Jornaleiro"
+        && cena.texto?.includes("Vocês precisam ler isso!")
+)
+
+if (inicioCapitulo2 === -1 || inicioHinoNacional === -1) {
+    throw new Error("Não foi possível localizar o início das trilhas musicais.")
+}
+
+cenas.forEach((cena, indice) => {
+    if (!cena.musica) return
+
+    cena.musica = indice < inicioCapitulo2
+        ? MUSICA_1
+        : indice < inicioHinoNacional
+            ? MUSICA
+            : HINO_NACIONAL
+})
