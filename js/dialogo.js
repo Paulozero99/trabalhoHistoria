@@ -1,5 +1,5 @@
 import { cenas } from "./cenas.js"
-import { controle, fundo, sprite, nomePer, personagemDir, falaPer, audio, telaCapitulo, transicaoCena, esconderCaixa, mostrarCaixa, caixa } from "./main.js"
+import { controle, estado, fundo, sprite, nomePer, personagemDir, falaPer, audio, telaCapitulo, transicaoCena, esconderCaixa, mostrarCaixa } from "./main.js"
 import { mostrarEscolha } from "./escolhas.js"
 import { trocarMusica } from "./audio.js"
 
@@ -10,6 +10,13 @@ export function mostrarCena() {
 
     if(!cena){
         finalizarJogo();
+        return;
+    }
+
+    if(cena.se && !Object.entries(cena.se).every(([atributo, valor]) => estado[atributo] === valor)){
+        controle.cenaAtual++;
+        controle.falaAtual = 0;
+        mostrarCena();
         return;
     }
 

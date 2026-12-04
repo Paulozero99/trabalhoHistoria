@@ -19,9 +19,8 @@ export const caixa = document.querySelector("#caixa")
 export const telaCapitulo = document.querySelector("#capitulo")
 
 export const estado = {
-    reputacaoNobreza: 0,
-    apoioBurgueses: 0,
-    neutro: 0
+    convicto: 0,
+    apoiouLevantes: 0
 }
 
 export const fundo = document.querySelector("#fundo")

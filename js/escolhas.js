@@ -11,6 +11,7 @@ export function mostrarEscolha(cena){
     }
 
     controle.esperandoEscolha = true
+    clearInterval(controle.idIntervaloDigitacao)
 
     transicaoCena(() => {
         fundo.src = cena.fundo
@@ -44,18 +45,20 @@ export function mostrarEscolha(cena){
             // Atualiza atributos do jogador
             if(opcao.efeitos){
                 Object.entries(opcao.efeitos).forEach(([atributo, valor]) => {
-                    estado[atributo] += valor
+                    estado[atributo] = valor
                 })
             }
 
             box.innerHTML = ""
 
-            if(opcao.irParaCena === undefined || opcao.irParaCena >= cenas.length){
+            const destino = opcao.irParaCena ?? controle.cenaAtual + 1
+
+            if(destino < 0 || destino >= cenas.length){
                 finalizarJogo()
                 return
             }
 
-            controle.cenaAtual++
+            controle.cenaAtual = destino
             controle.falaAtual = 0
             controle.esperandoEscolha = false
 
