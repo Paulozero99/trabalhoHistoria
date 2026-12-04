@@ -1,5 +1,5 @@
 import { cenas } from "./cenas.js"
-import { controle, estado, fundo, sprite, nomePer, personagemDir, falaPer, transicaoCena } from "./main.js"
+import { controle, estado, fundo, sprite, nomePer, personagemDir, falaPer, transicaoCena, registrarHistorico } from "./main.js"
 import { mostrarCena, finalizarJogo } from "./dialogo.js"
 import { trocarMusica } from "./audio.js"
 
@@ -37,6 +37,7 @@ export function mostrarEscolha(cena){
         btn.innerText = opcao.texto
 
         btn.onclick = () => {
+            registrarHistorico()
 
             box.querySelectorAll("button")
                 .forEach(b => b.disabled = true)

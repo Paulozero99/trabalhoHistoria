@@ -1,5 +1,5 @@
 import { cenas } from "./cenas.js"
-import { controle, fundo, sprite, nomePer, personagemDir, falaPer, audio, telaCapitulo, transicaoCena, esconderCaixa, mostrarCaixa, caixa } from "./main.js"
+import { controle, estado, registrarHistorico, fundo, sprite, nomePer, personagemDir, falaPer, audio, telaCapitulo, transicaoCena, esconderCaixa, mostrarCaixa, caixa } from "./main.js"
 import { mostrarEscolha } from "./escolhas.js"
 import { trocarMusica } from "./audio.js"
 
@@ -100,6 +100,30 @@ function mostrarDialogo(cena){
     efeitoDigitar(conteudo, falaPer, 30);
 }
 
+export function voltarDialogo() {
+    if (controle.historico.length === 0) return
+
+    const anterior = controle.historico.pop()
+
+    clearInterval(controle.idIntervaloDigitacao)
+    clearTimeout(controle.idCapitulo)
+
+    telaCapitulo.classList.remove("ativo")
+    mostrarCaixa()
+
+    controle.cenaAtual = anterior.cenaAtual
+    controle.falaAtual = anterior.falaAtual
+    controle.jogoFinalizado = false
+    controle.esperandoEscolha = false
+    controle.digitado = false
+    controle.veioDeCapitulo = false
+
+    Object.keys(estado).forEach(atributo => delete estado[atributo])
+    Object.assign(estado, anterior.estado)
+
+    mostrarCena()
+}
+
 export function avancarDialogo(){
     if(controle.jogoFinalizado || controle.esperandoEscolha) return;
 
@@ -122,6 +146,8 @@ export function avancarDialogo(){
 
         return;
     }
+
+    registrarHistorico()
 
     controle.falaAtual++;
 
