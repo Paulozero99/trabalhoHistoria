@@ -40,6 +40,39 @@ export const personagemDir = document.querySelector("#personagem")
 export const falaPer = document.querySelector("#fala")
 export const audio = document.querySelector("#musica")
 
+let idCarregamentoSprite = 0
+
+export function definirSprite(src) {
+    const idAtual = ++idCarregamentoSprite
+    sprite.style.visibility = "hidden"
+
+    if (!src) {
+        sprite.removeAttribute("src")
+        return
+    }
+
+    const exibirSprite = () => {
+        if (idAtual === idCarregamentoSprite) {
+            sprite.style.visibility = "visible"
+        }
+    }
+
+    const erroCarregamento = () => {
+        if (idAtual === idCarregamentoSprite) {
+            console.error(`Não foi possível carregar o sprite: ${src}`)
+        }
+    }
+
+    sprite.addEventListener("load", exibirSprite, { once: true })
+    sprite.addEventListener("error", erroCarregamento, { once: true })
+    sprite.src = src
+
+    if (sprite.complete) {
+        if (sprite.naturalWidth > 0) exibirSprite()
+        else erroCarregamento()
+    }
+}
+
 window.addEventListener("keydown", (evento) => {
     if (evento.repeat && (evento.code === "ArrowLeft" || evento.code === "ArrowRight")) {
         return

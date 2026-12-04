@@ -1,5 +1,5 @@
 import { cenas } from "./cenas.js"
-import { controle, estado, fundo, sprite, nomePer, personagemDir, falaPer, transicaoCena, registrarHistorico } from "./main.js"
+import { controle, estado, fundo, sprite, definirSprite, nomePer, personagemDir, falaPer, transicaoCena, registrarHistorico } from "./main.js"
 import { mostrarCena, finalizarJogo } from "./dialogo.js"
 import { trocarMusica } from "./audio.js"
 
@@ -14,7 +14,13 @@ export function mostrarEscolha(cena){
 
     transicaoCena(() => {
         fundo.src = cena.fundo
-        sprite.src = cena.imagem
+        if (cena.imagem) {
+            sprite.style.display = "block"
+            definirSprite(cena.imagem)
+        } else {
+            sprite.style.display = "none"
+            definirSprite("")
+        }
     })
 
     nomePer.innerText = cena.personagem

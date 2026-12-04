@@ -1,5 +1,5 @@
 import { cenas } from "./cenas.js"
-import { controle, estado, registrarHistorico, fundo, sprite, nomePer, personagemDir, falaPer, audio, telaCapitulo, transicaoCena, esconderCaixa, mostrarCaixa, caixa } from "./main.js"
+import { controle, estado, registrarHistorico, fundo, sprite, definirSprite, nomePer, personagemDir, falaPer, audio, telaCapitulo, transicaoCena, esconderCaixa, mostrarCaixa, caixa } from "./main.js"
 import { mostrarEscolha } from "./escolhas.js"
 import { trocarMusica } from "./audio.js"
 
@@ -80,10 +80,11 @@ function mostrarDialogo(cena){
                 fundo.src = cena.fundo
             if(cena.imagem){
                 sprite.style.display = "block"
-                sprite.src = cena.imagem
+                definirSprite(cena.imagem)
             }
             else{
                 sprite.style.display = "none"
+                definirSprite("")
             }
         })
     }
@@ -92,9 +93,10 @@ function mostrarDialogo(cena){
 
         if(cena.imagem){
             sprite.style.display = "block";
-            sprite.src = cena.imagem;
+            definirSprite(cena.imagem);
         }else{
             sprite.style.display = "none";
+            definirSprite("");
         }
     }
 
@@ -216,10 +218,11 @@ export function mostrarCenaFinal(cena){
             fundo.src = cena.fundo;
         if(cena.imagem){
             sprite.style.display = "block";
-            sprite.src = cena.imagem;
+            definirSprite(cena.imagem);
         }
         else{
             sprite.style.display = "none";
+            definirSprite("");
         }
     });
 
@@ -237,7 +240,7 @@ export function mostrarCenaFinal(cena){
 
 function mostrarCapitulo(cena){
     fundo.src = ""
-    sprite.src = ""
+    definirSprite("")
 
     controle.esperandoEscolha = true;
 
