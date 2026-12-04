@@ -8,6 +8,14 @@ export function mostrarCena() {
 
     let cena = cenas[controle.cenaAtual];
 
+    while(cena && cena.se && !Object.entries(cena.se).every(
+        ([atributo, valor]) => (estado[atributo] ?? 0) === valor
+    )){
+        controle.cenaAtual++;
+        controle.falaAtual = 0;
+        cena = cenas[controle.cenaAtual];
+    }
+
     if(!cena){
         finalizarJogo();
         return;
