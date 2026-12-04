@@ -31,15 +31,12 @@ export function mostrarEscolha(cena){
     const box = document.querySelector("#escolhas")
     box.innerHTML = ""
 
-    falaPer.innerText = ""
-
-    const pergunta = document.createElement("div")
-    pergunta.innerText = cena.pergunta
-    box.appendChild(pergunta)
+    falaPer.innerText = cena.pergunta
 
     cena.opcoes.forEach(opcao => {
 
         const btn = document.createElement("button")
+        btn.classList.add("botao-jogo")
         btn.innerText = opcao.texto
 
         btn.onclick = () => {

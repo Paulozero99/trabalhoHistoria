@@ -261,12 +261,12 @@ export const cenas = [ //======================== // PRÓLOGO — A REVOLUÇÃO 
     pergunta: "E se suas convicções custarem sua carreira, sua liberdade e até sua própria vida? Ainda assim continuará defendendo essas ideias?",
     opcoes: [
         {
-            texto: "Sim.",
+            texto: "Sim",
             efeitos: { convicto: 1 },
             irParaCena: 22
         },
         {
-            texto: "Não.",
+            texto: "Não",
             irParaCena: 22
         }
     ]
@@ -1196,12 +1196,12 @@ export const cenas = [ //======================== // PRÓLOGO — A REVOLUÇÃO 
     pergunta: "Estão chamando de revolução. Precisamos decidir de que lado estamos.",
     opcoes: [
         {
-            texto: "Apoiar os levantes.",
+            texto: "Apoiar os levantes",
             efeitos: { apoiouLevantes: 1 },
             irParaCena: 99
         },
         {
-            texto: "Recusar envolvimento.",
+            texto: "Recusar envolvimento",
             irParaCena: 99
         }
     ]
