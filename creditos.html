@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAZSIL</title>
+    <link rel="stylesheet" href="./styles/creditos.css">
+</head>
+<body>
+
+<div class="creditos">
+    <h1>Obrigado por jogar</h1>
+    <h3>Créditos</h3>
+
+    <p>
+        Paulo Henrique Oliveira Barbosa<br>
+        João Vitor Viana Segobia Cruz<br>
+        Abimael Siebra Bueno<br>
+        Kawa Cesar Martins Ribeiro<br>
+        João Gabriel Vieira Santos<br>
+        Miguel Ramos do Nascimento<br>
+        Maria Eduarda
+    </p>
+</div>
+
+    <script>
+        window.addEventListener('contextmenu', (evento) => { evento.preventDefault() })
+
+        let creditos = document.querySelector(".creditos")
+
+        let posicao = window.innerHeight
+        let velocidae = 1
+
+        function criarBotaoRetorno(){
+            const teste = document.createElement('p')
+
+            document.body.appendChild(teste)
+
+            teste.innerText = `TESTE`
+        }
+
+        function soberCreditos(){
+            posicao -= velocidae
+
+            creditos.style.top = `${posicao}px`
+
+            if(posicao + creditos.offsetHeight <= 0){
+                creditos.remove()
+                
+                criarBotaoRetorno()
+
+                return
+            }
+            
+            requestAnimationFrame(soberCreditos) 
+        }
+
+        soberCreditos()
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+body{
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000000;
+    color: white;
+    font-family: Georgia, "Times New Roman", serif;
+    -moz-user-select: none;
+}
+
+.creditos{
+    text-align: center;
+    position: absolute;
+}
+
+.creditos h1{
+    margin-bottom: 10px;
+}
+
+.creditos h3{
+    margin-bottom: 25px;
+    font-weight: normal;
+}
+
+.creditos p{
+    line-height: 1.8;
+}
