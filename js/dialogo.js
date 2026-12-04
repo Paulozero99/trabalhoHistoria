@@ -169,7 +169,7 @@ export function avancarDialogo(){
     mostrarCena();
 }
 
-export function efeitoDigitar(texto, caixa, velocidade){
+export function efeitoDigitar(texto, caixa, velocidade, aoTerminar){
     clearInterval(controle.idIntervaloDigitacao);
     controle.digitado = false;
 
@@ -188,6 +188,7 @@ export function efeitoDigitar(texto, caixa, velocidade){
         } else {
             clearInterval(controle.idIntervaloDigitacao)
             controle.digitado = false
+            aoTerminar?.()
         }
     }, velocidade)
 }
@@ -235,7 +236,11 @@ export function mostrarCenaFinal(cena){
         audio.pause();
 
     efeitoDigitar(
-        cena.texto || "Fim da história.", falaPer, 30);
+        cena.texto || "Fim da história.",
+        falaPer,
+        30,
+        () => window.location.href = "creditos.html"
+    )
 }
 
 function mostrarCapitulo(cena){
