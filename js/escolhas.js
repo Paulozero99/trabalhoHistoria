@@ -45,7 +45,7 @@ export function mostrarEscolha(cena){
             // Atualiza atributos do jogador
             if(opcao.efeitos){
                 Object.entries(opcao.efeitos).forEach(([atributo, valor]) => {
-                    estado[atributo] += valor
+                    estado[atributo] = (estado[atributo] ?? 0) + valor
                 })
             }
 
